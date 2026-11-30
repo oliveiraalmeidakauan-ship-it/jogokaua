@@ -1,48 +1,101 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MateGiz - Desafio na Lousa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="quadro-principal" id="app">
+    <!-- Cabeçalho com placar e controles -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <h1>MateGiz</h1>
+        <span class="subtitulo" id="indicador-rodada">Rodada 1 de 10</span>
       </div>
-    </div>
 
-    <script src="game.js"></script>
-  </body>
+      <div class="placar-geral" aria-label="Placar da partida">
+        <div class="cartao-pontos jogador">
+          <span class="etiqueta">Você</span>
+          <strong id="pontos-jogador">0</strong>
+          <small>/ 100 pts</small>
+        </div>
+        <div class="cartao-pontos oponente">
+          <span class="etiqueta">Oponente</span>
+          <strong id="pontos-oponente">0</strong>
+          <small>/ 100 pts</small>
+        </div>
+      </div>
+
+      <div class="botoes-topo">
+        <button type="button" id="btn-tema" class="btn-controle" aria-label="Alternar tema claro e escuro">
+          🌓 Tema
+        </button>
+        <button type="button" id="btn-tela-cheia" class="btn-controle" aria-label="Alternar tela cheia">
+          ⛶ Tela
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra de progresso do oponente automático -->
+    <section class="barra-oponente-container" aria-label="Progresso do oponente na rodada">
+      <span class="texto-status-oponente" id="status-oponente">Oponente pensando na conta...</span>
+      <div class="trilha-progresso">
+        <div class="preenchimento-progresso" id="barra-tempo-oponente"></div>
+      </div>
+    </section>
+
+    <!-- Instrução rápida da rodada -->
+    <p class="instrucao-rodada" id="mensagem-instrucao">
+      Toque em um <strong>bloco de conta</strong> e depois no <strong>resultado certo</strong>!
+    </p>
+
+    <!-- Tabuleiro estilo blocos com contas e resultados espalhados -->
+    <section class="area-tabuleiro" aria-label="Tabuleiro de blocos matemáticos">
+      <div class="coluna-blocos">
+        <h2 class="titulo-coluna">Contas</h2>
+        <div class="grade-blocos" id="grade-contas"></div>
+      </div>
+
+      <div class="coluna-blocos">
+        <h2 class="titulo-coluna">Resultados</h2>
+        <div class="grade-blocos" id="grade-resultados"></div>
+      </div>
+    </section>
+
+    <!-- Lousa de giz que aparece quando o jogador erra -->
+    <section class="lousa-explicacao escondido" id="painel-lousa" aria-live="polite">
+      <div class="moldura-madeira">
+        <div class="superficie-giz">
+          <span class="aviso-giz">✏️ Explicação na Lousa (Vale 5 pts ao refazer!)</span>
+          <p class="texto-giz" id="texto-explicacao-giz"></p>
+          <button type="button" id="btn-entendi-giz" class="btn-giz">
+            Entendi, vou refazer!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback rápido de acerto -->
+    <div class="feedback-rapido escondido" id="feedback-acerto" aria-live="polite"></div>
+
+    <!-- Tela final de vitória ou derrota -->
+    <section class="tela-final escondido" id="tela-final" aria-live="polite">
+      <div class="cartao-final">
+        <h2 id="titulo-final">Fim de Jogo!</h2>
+        <p id="resumo-final"></p>
+        <div class="placar-final-detalhe">
+          <span>Seus pontos: <strong id="final-jogador">0</strong></span>
+          <span>Oponente: <strong id="final-oponente">0</strong></span>
+        </div>
+        <button type="button" id="btn-jogar-novamente" class="btn-principal">
+          Jogar Novamente
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>

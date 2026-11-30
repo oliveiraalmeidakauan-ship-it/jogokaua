@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "mategiz",
+  "title": "MateGiz",
+  "author": "Kauan Henrique",
+  "authorClass": "8B",
+  "discipline": "Educação Digital",
+  "grades": ["6º ano"],
+  "tags": ["matemática", "cálculo mental", "lousa", "blocos", "revisão"],
+  "description": "Jogo de ligar blocos de contas matemáticas aos seus resultados certos antes do oponente chegar a 100 pontos, com explicação na lousa de giz.",
+  "instructions": "Toque em um bloco de conta na coluna da esquerda e depois toque no resultado correspondente na coluna da direita. Acertar de primeira vale 10 pontos; errar abre a lousa explicando a conta e refazer vale 5 pontos. Vence quem chegar primeiro a 100 pontos.",
+  "duration": "3 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-30"
 }
