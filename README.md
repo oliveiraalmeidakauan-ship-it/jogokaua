@@ -20,3 +20,5 @@ Esta pasta é o ponto de partida. Ela já tem um jogo funcionando: clique no alv
 - Nada de link externo, biblioteca da internet ou coleta de dados.
 
 O contrato completo está em `docs/CONTRATO.md`.
+
+
